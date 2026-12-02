@@ -536,4 +536,19 @@ function atualizarCategorias() {
 
 atualizarCategorias();
 preencherDataHoje();
+// Guarda o filtro mensal para reaplicar nas próximas visitas
+filtroMes.addEventListener("change", function () {
+    localStorage.setItem("filtroMes", filtroMes.value);
+});
+
+botaoLimparFiltro.addEventListener("click", function () {
+    localStorage.removeItem("filtroMes");
+});
+
+const filtroMesSalvo = localStorage.getItem("filtroMes");
+
+if (filtroMesSalvo) {
+    filtroMes.value = filtroMesSalvo;
+}
+
 carregarTransacoes();
